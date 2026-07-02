@@ -22,8 +22,9 @@ def create_3d_grid_and_predictions(model, X_raw, scaler, feature_names, resoluti
     # Escalar usando DataFrame para preservar los nombres de columnas
     grid_df = pd.DataFrame(grid_points, columns=feature_names)
     grid_points_scaled = scaler.transform(grid_df)
+    grid_points_scaled_df = pd.DataFrame(grid_points_scaled, columns=feature_names)
     
-    dec_vals = model.decision_function(grid_points_scaled)
+    dec_vals = model.decision_function(grid_points_scaled_df)
     dec_vals = dec_vals.reshape(grid_x.shape)
     
     return grid_x, grid_y, grid_z, dec_vals
